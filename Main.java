@@ -1,4 +1,8 @@
 import java.util.Scanner;
+
+import model.Memory;
+import model.Mood;
+import service.Journal;
 public class Main {
 
     public static void main(String[] args){
@@ -16,7 +20,27 @@ public class Main {
                     String title = Prompts.askString(sc, "Title: ");
                     String date = Prompts.askString(sc, "Date: ");
                     String place = Prompts.askString(sc, "Place: ");
-                    String mood = Prompts.askString(sc, "Mood: ");
+                    Mood mood = null;
+                    boolean validMood = false;
+                    while(!validMood){
+                            try {
+                                int moodChoice = Integer.parseInt(Prompts.askString(sc, "Choose Mood (1 - 5): "));
+                                
+                                if(moodChoice > 0 && moodChoice <= 5){
+                                    mood = Mood.values()[moodChoice - 1];
+                                    validMood = true;
+                                }
+                                else{
+                                    System.out.println("Enter a number between 1-5!");
+                                }
+                                
+                        } catch (NumberFormatException e) {
+                            System.out.println("Enter a Valid Number!");
+                        }
+                    }
+                    
+                    
+                    
                     String favouriteInput = Prompts.askString(sc, "Is this a favourite? (yes/no): ");
                     boolean favourite = favouriteInput.equalsIgnoreCase("yes");
                     Memory memory = new Memory(title, date, place, mood, favourite);

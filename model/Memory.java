@@ -1,9 +1,10 @@
+package model;
 public class Memory{
 
 private String title;
 private String date;
 private String place;
-private String mood;
+private Mood mood;
 private boolean favourite;
 
 
@@ -30,10 +31,10 @@ public void setPlace(String place){
     this.place = place;
 }
 
-public String getMood(){
+public Mood getMood(){
     return mood;
 }
-public void setMood(String mood){
+public void setMood(Mood mood){
     this.mood = mood;
 }
 
@@ -44,7 +45,7 @@ public void setFavourite(boolean favourite) {
     this.favourite = favourite;
 }
 
-public Memory(String title, String date, String place, String mood, boolean favourite){
+public Memory(String title, String date, String place, Mood mood, boolean favourite){
     this.title = title;
     this.date = date;
     this.place = place;
@@ -54,7 +55,7 @@ public Memory(String title, String date, String place, String mood, boolean favo
 
 public String summary(){
     String star = favourite ? "*" : "";
-    return "- " + title + " ( " + date + " ) " + " @ " + place + " [ " + mood.toLowerCase() + " ] " + star;
+    return "- " + title + " ( " + date + " ) " + " @ " + place + " [ " + mood.name().toLowerCase() + " ] " + star;
 }
 
 }

@@ -1,38 +1,35 @@
+package service;
+import java.util.ArrayList;
+
+import model.Memory;
+
 public class Journal {
-    private Memory[] memories;
-    private int count;
+    private ArrayList<Memory> memories;
 
     public Journal(){
-        
-        this.memories = new Memory[20];
-        this.count = 0;
+        this.memories = new ArrayList<>();
     }
     public void addMemory(Memory m){
-       if(count == memories.length){
-            System.out.println("Your memories are full! ");
-       }else{
-       memories[count] = m;
-       count++;
-       }
+       memories.add(m);
     }
     public void printAll(){
-        if(count == 0){
+        if(memories.isEmpty()){
             System.out.println("There are no memories available right now!");
         }
         else{
-           for(int i = 0; i < count; i++){
-            System.out.println(memories[i].summary());
+           for(int i = 0; i < memories.size(); i++){
+            System.out.println(memories.get(i).summary());
            }
         }
     }
     public void findByKeyword(String keyword){
         keyword = keyword.toLowerCase();
         boolean isFound = false;
-        for(int i = 0; i < count; i++){
-          String title =  memories[i].getTitle().toLowerCase();
-          String place =  memories[i].getPlace().toLowerCase();
+        for(int i = 0; i < memories.size(); i++){
+          String title =  memories.get(i).getTitle().toLowerCase();
+          String place =  memories.get(i).getPlace().toLowerCase();
             if(title.contains(keyword) || place.contains(keyword)){
-                System.out.println(memories[i].summary());
+                System.out.println(memories.get(i).summary());
                 isFound = true;
             }
         }
@@ -41,12 +38,12 @@ public class Journal {
         }
     }
     public int size(){
-        return count;
+        return memories.size();
     }
     public void printRandomFavourite(){
         int favCount = 0;
-        for(int i = 0; i < count; i++){
-            if(memories[i].isFavourite()){
+        for(int i = 0; i < memories.size(); i++){
+            if(memories.get(i).isFavourite()){
                 favCount++;
             }
         }
@@ -56,10 +53,10 @@ public class Journal {
         }
         int randomIndex = (int)(Math.random() * favCount);
         int seen = 0;
-        for(int i = 0; i < count; i ++){
-            if(memories[i].isFavourite()){
+        for(int i = 0; i < memories.size(); i ++){
+            if(memories.get(i).isFavourite()){
                 if(seen == randomIndex){
-                    System.out.println(memories[i].summary());
+                    System.out.println(memories.get(i).summary());
                     return;
                 }
                 else{
