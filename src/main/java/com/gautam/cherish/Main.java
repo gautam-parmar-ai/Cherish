@@ -1,11 +1,12 @@
+package com.gautam.cherish;
 import java.util.Scanner;
 
-import exception.CherishException;
-import model.Memory;
-import model.Mood;
-import repository.FileMemoryRepository;
-import repository.MemoryRepository;
-import service.Journal;
+import com.gautam.cherish.exception.CherishException;
+import com.gautam.cherish.model.Memory;
+import com.gautam.cherish.model.Mood;
+import com.gautam.cherish.repository.FileMemoryRepository;
+import com.gautam.cherish.repository.MemoryRepository;
+import com.gautam.cherish.service.Journal;
 public class Main {
 
     public static void main(String[] args){

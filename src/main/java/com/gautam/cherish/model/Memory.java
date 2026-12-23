@@ -1,6 +1,6 @@
-package model;
+package com.gautam.cherish.model;
 
-import exception.CherishException;
+import com.gautam.cherish.exception.CherishException;
 
 public class Memory{
 

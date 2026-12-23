@@ -1,5 +1,4 @@
-package model;
- 
+package com.gautam.cherish.model;
    public enum Mood{
         GOLDEN,
         COZY,

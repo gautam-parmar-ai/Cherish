@@ -1,11 +1,11 @@
-package service;
+package com.gautam.cherish.service;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
-import exception.CherishException;
-import model.Memory;
-import repository.MemoryRepository;
+import com.gautam.cherish.exception.CherishException;
+import com.gautam.cherish.model.Memory;
+import com.gautam.cherish.repository.MemoryRepository;
 
 
 public class Journal {

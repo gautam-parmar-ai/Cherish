@@ -1,3 +1,5 @@
+
+package com.gautam.cherish;
 import java.util.Scanner;
 public class Prompts {
     

@@ -1,9 +1,8 @@
-package repository;
-
+package com.gautam.cherish.repository;
 import java.util.List;
 
-import exception.CherishException;
-import model.Memory;
+import com.gautam.cherish.exception.CherishException;
+import com.gautam.cherish.model.Memory;
 
 import java.io.IOException;
 

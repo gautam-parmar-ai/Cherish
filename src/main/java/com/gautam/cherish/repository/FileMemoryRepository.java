@@ -1,11 +1,10 @@
-package repository;
-
+package com.gautam.cherish.repository;
 import java.util.List;
 import java.io.IOException;
 
-import model.Memory;
-import model.Mood;
-import exception.CherishException;
+import com.gautam.cherish.model.Memory;
+import com.gautam.cherish.model.Mood;
+import com.gautam.cherish.exception.CherishException;
 
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
