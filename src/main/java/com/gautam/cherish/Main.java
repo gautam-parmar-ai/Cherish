@@ -4,6 +4,9 @@ package com.gautam.cherish;
 import java.util.Scanner;
 import java.sql.SQLException;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 import com.gautam.cherish.database.DatabaseManager;
 import com.gautam.cherish.exception.CherishException;
 import com.gautam.cherish.model.Memory;
@@ -14,21 +17,26 @@ import com.gautam.cherish.service.Journal;
 
 public class Main {
 
+    private static final Logger logger =
+            LoggerFactory.getLogger(Main.class);
+            
+
     public static void main(String[] args) {
 
-        // Initialise the SQLite database.
+        logger.info("Cherish application starting");
+
         try {
             DatabaseManager.createTable();
+            logger.info("Database initialized successfully");
+
         } catch (SQLException e) {
-            System.out.println("Could not initialise database: " + e.getMessage());
+            logger.error("Could not initialize database", e);
             return;
         }
 
         Scanner sc = new Scanner(System.in);
 
-        // Choose SQLite as our storage system.
         MemoryRepository repository = new SqliteMemoryRepository();
-
         Journal journal = new Journal(repository);
 
         int choice = -1;
@@ -85,7 +93,8 @@ public class Main {
                             );
                         }
 
-                        boolean favourite = favouriteInput.equalsIgnoreCase("yes");
+                        boolean favourite =
+                                favouriteInput.equalsIgnoreCase("yes");
 
                         try {
                             Memory memory = new Memory(
@@ -95,9 +104,11 @@ public class Main {
                             journal.addMemory(memory);
                             memoryCreated = true;
 
+                            logger.info("Memory created: {}", title);
                             System.out.println("Memory Created Successfully!");
 
                         } catch (CherishException e) {
+                            logger.warn("Memory validation failed: {}", e.getMessage());
                             System.out.println(e.getMessage());
                         }
                     }
@@ -123,10 +134,12 @@ public class Main {
 
                 case 0:
                     journal.saveMemories();
+                    logger.info("Cherish application shutting down");
                     System.out.println("Thank you for using CHERISH!");
                     break;
 
                 default:
+                    logger.warn("Invalid menu choice: {}", choice);
                     System.out.println("Enter a Valid Choice!");
             }
         }

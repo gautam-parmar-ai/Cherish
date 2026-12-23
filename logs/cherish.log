@@ -1,0 +1,10 @@
+2026-12-23 20:17:21 INFO  com.gautam.cherish.Main - Cherish application starting
+2026-12-23 20:17:21 INFO  com.gautam.cherish.Main - Database initialized successfully
+2026-12-23 20:17:21 INFO  com.gautam.cherish.service.Journal - Loaded 1 memories
+2026-12-23 20:17:23 INFO  com.gautam.cherish.service.Journal - Successfully saved 1 memories
+2026-12-23 20:17:23 INFO  com.gautam.cherish.Main - Cherish application shutting down
+2026-12-23 20:19:41 INFO  com.gautam.cherish.Main - Cherish application starting
+2026-12-23 20:19:41 INFO  com.gautam.cherish.Main - Database initialized successfully
+2026-12-23 20:19:41 INFO  com.gautam.cherish.service.Journal - Loaded 1 memories
+2026-12-23 20:19:48 INFO  com.gautam.cherish.service.Journal - Successfully saved 1 memories
+2026-12-23 20:19:48 INFO  com.gautam.cherish.Main - Cherish application shutting down
