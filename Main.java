@@ -1,5 +1,6 @@
 import java.util.Scanner;
 
+import exception.CherishException;
 import model.Memory;
 import model.Mood;
 import service.Journal;
@@ -17,6 +18,10 @@ public class Main {
             choice = Prompts.askMenu(sc);
             switch (choice) {
                 case 1:
+                    boolean memoryCreated = false;
+                    while (!memoryCreated) {
+
+
                     String title = Prompts.askString(sc, "Title: ");
                     String date = Prompts.askString(sc, "Date: ");
                     String place = Prompts.askString(sc, "Place: ");
@@ -41,10 +46,25 @@ public class Main {
                     
                     
                     
-                    String favouriteInput = Prompts.askString(sc, "Is this a favourite? (yes/no): ");
+                     String favouriteInput = Prompts.askString(sc, "Is this a favourite? (yes/no): ");
+                    while (!favouriteInput.equalsIgnoreCase("yes") && !favouriteInput.equalsIgnoreCase("no")) {
+                            System.out.println("Please Enter Yes or No");
+                            favouriteInput = Prompts.askString(sc, "Is this a favourite? (yes/no): ");
+                    }
                     boolean favourite = favouriteInput.equalsIgnoreCase("yes");
-                    Memory memory = new Memory(title, date, place, mood, favourite);
-                    journal.addMemory(memory);
+
+                    try {
+                         Memory memory = new Memory(title, date, place, mood, favourite);
+                            journal.addMemory(memory);
+                            memoryCreated = true;
+                            System.out.println("Memory Created Successfully!");
+
+                    } catch (CherishException e) {
+                        System.out.println(e.getMessage());
+                    }
+                    }
+                   
+                   
                     break;
                 case 2:
                     journal.printAll();
