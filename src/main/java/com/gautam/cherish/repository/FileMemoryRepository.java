@@ -51,5 +51,8 @@ public class FileMemoryRepository implements MemoryRepository{
         
         this.fileName = "memories.txt";
     }
+    public FileMemoryRepository(String fileName){
+        this.fileName = fileName;
+    }
     
 }

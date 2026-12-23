@@ -73,7 +73,6 @@ public Memory(String title, String date, String place, Mood mood, boolean favour
 
 public String summary(){
     String star = favourite ? "*" : "";
-    return "- " + title + " ( " + date + " ) " + " @ " + place + " [ " + mood.name().toLowerCase() + " ] " + star;
-}
+    return "- " + title + " ( " + date + " ) @ " + place + " [ " + mood.name().toLowerCase() + " ] " + star;}
 
 }
