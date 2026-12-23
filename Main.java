@@ -3,12 +3,15 @@ import java.util.Scanner;
 import exception.CherishException;
 import model.Memory;
 import model.Mood;
+import repository.FileMemoryRepository;
+import repository.MemoryRepository;
 import service.Journal;
 public class Main {
 
     public static void main(String[] args){
         Scanner sc = new Scanner(System.in);
-        Journal journal = new Journal();
+        MemoryRepository repository = new FileMemoryRepository();
+        Journal journal = new Journal(repository);
         int choice = -1;
 
 
@@ -80,7 +83,10 @@ public class Main {
                     System.out.println("Total memories: " + journal.size());
                     break;
                 case 0:
+                    journal.saveMemories();
+                    System.out.println("Thank you for using CHERISH!");
                     break;
+                  
 
                 default:
                     System.out.println("Enter a Valid Choice!");

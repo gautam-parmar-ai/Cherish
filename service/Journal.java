@@ -1,14 +1,27 @@
 package service;
+import java.io.IOException;
 import java.util.ArrayList;
+import java.util.List;
 
+import exception.CherishException;
 import model.Memory;
+import repository.MemoryRepository;
+
 
 public class Journal {
-    private ArrayList<Memory> memories;
-
-    public Journal(){
+    private MemoryRepository repository;
+    private List<Memory> memories;
+    public Journal(MemoryRepository repository){
+        this.repository = repository;
         this.memories = new ArrayList<>();
+        try {
+            this.memories = repository.load();
+            System.out.println("Memories loaded: " + memories.size());
+        } catch (IOException | CherishException e) {
+            System.out.println("Could not load memories: " + e.getMessage());
+        }
     }
+   
     public void addMemory(Memory m){
        memories.add(m);
     }
@@ -66,7 +79,14 @@ public class Journal {
         }
 
     }
-
+   public void saveMemories() {
+    try {
+        repository.save(memories);
+        System.out.println("Memories saved successfully!");
+    } catch (IOException e) {
+        System.out.println("Could not save memories:"  + e.getMessage());
+    }
+}
     
 
 }
